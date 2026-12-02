@@ -13,7 +13,7 @@ import type { ArticleMeta } from "../types";
 
 /* UTC date this file was generated — the deterministic "as of" reference
    for freshnessStatus(). Day precision: freshness windows are in months. */
-export const GENERATED_AT = "2026-11-28";
+export const GENERATED_AT = "2026-12-02";
 
 export const articles: ArticleMeta[] = [
   {
@@ -104,8 +104,15 @@ export const articles: ArticleMeta[] = [
       }
     ],
     "affiliateEligible": true,
-    "wordCount": 484,
-    "readingTime": 2
+    "hero": {
+      "src": "/articles/ddj-flx4-rear-panel.jpg",
+      "alt": "Rear panel of a Pioneer DDJ-FLX4 showing the master RCA output, headphone jack and USB-C port used in audio-output troubleshooting",
+      "width": 1200,
+      "height": 686,
+      "caption": "Step 1 starts at the rear panel: master RCA out, headphone jack and USB-C — the physical chain where most no-sound faults live."
+    },
+    "wordCount": 531,
+    "readingTime": 3
   },
   {
     "code": "GEAR-018",
@@ -266,8 +273,15 @@ export const articles: ArticleMeta[] = [
     "author": "DJ Mondi",
     "contentType": "explainer",
     "experienceType": "research-based",
-    "wordCount": 687,
-    "readingTime": 3
+    "hero": {
+      "src": "/articles/mixer-pan-level-knobs.jpg",
+      "alt": "Close-up of a mixer channel strip showing the low, level and pan rotary controls",
+      "width": 1280,
+      "height": 960,
+      "caption": "The three controls this guide revolves around — low, level, pan. Photo: PolBr, CC BY-SA 4.0, via Wikimedia Commons."
+    },
+    "wordCount": 754,
+    "readingTime": 4
   },
   {
     "code": "FIX-002",
@@ -300,8 +314,15 @@ export const articles: ArticleMeta[] = [
       "environment": "Reproducible crash lab"
     },
     "quickAnswer": "rekordbox export crashes almost always trace back to a corrupt track in the playlist, a USB drive with the wrong file system, or a permissions issue after a macOS upgrade. Rule these out in this order before reinstalling anything.",
-    "wordCount": 287,
-    "readingTime": 1
+    "hero": {
+      "src": "/articles/ddj-rx-rekordbox-screen.jpg",
+      "alt": "Pioneer DDJ-RX controller in a club with rekordbox running on the laptop screen above it",
+      "width": 1620,
+      "height": 1100,
+      "caption": "rekordbox mid-set on a DDJ-RX. Export crashes happen at the preparation stage long before you ever see this screen. Photo: Jonn Leffmann, CC BY 3.0, via Wikimedia Commons."
+    },
+    "wordCount": 323,
+    "readingTime": 2
   },
   {
     "code": "MOB-004",
@@ -399,7 +420,14 @@ export const articles: ArticleMeta[] = [
     "author": "DJ Mondi",
     "contentType": "explainer",
     "experienceType": "research-based",
-    "wordCount": 2431,
+    "hero": {
+      "src": "/articles/vinyl-crates-record-store.jpg",
+      "alt": "Rows of vinyl records in wooden crates at a record store",
+      "width": 1920,
+      "height": 1275,
+      "caption": "A well-browsing'd crate — organisation is the reason this store works. Your library deserves the same. Photo: Mr Cup / Fabien Barral, CC0, via Wikimedia Commons."
+    },
+    "wordCount": 2486,
     "readingTime": 12
   },
   {
@@ -445,8 +473,15 @@ export const articles: ArticleMeta[] = [
     "contentType": "roundup",
     "experienceType": "research-based",
     "affiliateEligible": true,
-    "wordCount": 4056,
-    "readingTime": 20
+    "hero": {
+      "src": "/articles/numark-mixtrack-pro-jog.jpg",
+      "alt": "Close-up of a Numark Mixtrack Pro controller jog wheel and mixer knobs",
+      "width": 1920,
+      "height": 1440,
+      "caption": "Numark Mixtrack Pro — the archetype of the budget DJ controller. Photo: Raidarmax, CC BY-SA 3.0, via Wikimedia Commons."
+    },
+    "wordCount": 4124,
+    "readingTime": 21
   },
   {
     "code": "GEAR-021",
@@ -468,7 +503,14 @@ export const articles: ArticleMeta[] = [
     "contentType": "roundup",
     "experienceType": "research-based",
     "affiliateEligible": true,
-    "wordCount": 2319,
+    "hero": {
+      "src": "/articles/honda-eu2000i-generator.jpg",
+      "alt": "Red Honda EU2000i portable inverter generator on pavement",
+      "width": 1920,
+      "height": 1769,
+      "caption": "The Honda EU2000i — the inverter generator every other quiet unit gets measured against. Photo: TaurusEmerald, CC BY-SA 4.0, via Wikimedia Commons."
+    },
+    "wordCount": 2418,
     "readingTime": 12
   },
   {
@@ -491,8 +533,15 @@ export const articles: ArticleMeta[] = [
     "contentType": "roundup",
     "experienceType": "research-based",
     "affiliateEligible": true,
-    "wordCount": 1486,
-    "readingTime": 7
+    "hero": {
+      "src": "/articles/dj-headphones-on-controller.jpg",
+      "alt": "Pioneer DJ headphones with blue ear pads resting on a DJ controller",
+      "width": 1848,
+      "height": 1479,
+      "caption": "The tool you'll wear more than anything else in your kit. Photo: Djmichank, CC BY-SA 4.0, via Wikimedia Commons."
+    },
+    "wordCount": 1545,
+    "readingTime": 8
   },
   {
     "code": "GEAR-023",
@@ -564,7 +613,14 @@ export const articles: ArticleMeta[] = [
     "contentType": "comparison",
     "experienceType": "research-based",
     "quickAnswer": "Compare the best DJ software in 2026: Serato vs Rekordbox vs Traktor vs Virtual DJ vs Djay Pro. Find the perfect software for your setup and budget.",
-    "wordCount": 2966,
+    "hero": {
+      "src": "/articles/technics-sl1200-serato-rane.jpg",
+      "alt": "Two Technics SL-1200 turntables with a Rane Sixty-Two Serato mixer between them",
+      "width": 1920,
+      "height": 1103,
+      "caption": "Serato in its natural habitat: SL-1200s and a Rane Sixty-Two. Photo: Toglenn, CC BY-SA 4.0, via Wikimedia Commons."
+    },
+    "wordCount": 3031,
     "readingTime": 15
   },
   {
@@ -831,7 +887,14 @@ export const articles: ArticleMeta[] = [
     "author": "DJ Mondi",
     "contentType": "explainer",
     "experienceType": "research-based",
-    "wordCount": 2944,
+    "hero": {
+      "src": "/articles/dj-mixer-red-lights.jpg",
+      "alt": "DJ working a Pioneer mixer under red club lighting",
+      "width": 1920,
+      "height": 1280,
+      "caption": "Booth height, stance and reach — every factor in this guide is live in this frame. Photo: PattayaPatrol, CC BY-SA 4.0, via Wikimedia Commons."
+    },
+    "wordCount": 3006,
     "readingTime": 15
   },
   {
@@ -1047,8 +1110,15 @@ export const articles: ArticleMeta[] = [
     "author": "DJ Mondi",
     "contentType": "business",
     "experienceType": "research-based",
-    "wordCount": 1290,
-    "readingTime": 6
+    "hero": {
+      "src": "/articles/home-studio-workspace.jpg",
+      "alt": "Home studio workspace with laptop, mixer and keyboard controllers under warm lighting",
+      "width": 1920,
+      "height": 1254,
+      "caption": "Where the books get done: the same desk you produce and prep on is where expense tracking lives. Photo: Dejan Krsmanovic, CC BY 2.0, via Wikimedia Commons."
+    },
+    "wordCount": 1356,
+    "readingTime": 7
   },
   {
     "code": "LEARN-038",
@@ -1097,7 +1167,14 @@ export const articles: ArticleMeta[] = [
     "author": "DJ Mondi",
     "contentType": "business",
     "experienceType": "research-based",
-    "wordCount": 5989,
+    "hero": {
+      "src": "/articles/turntable-headshell-vinyl.jpg",
+      "alt": "Macro shot of a turntable headshell and cartridge over a spinning vinyl record",
+      "width": 1920,
+      "height": 1280,
+      "caption": "Vinyl doesn't check your birth certificate. Photo: Paul Joseph, CC BY 2.0, via Wikimedia Commons."
+    },
+    "wordCount": 6056,
     "readingTime": 30
   },
   {
@@ -1215,8 +1292,15 @@ export const articles: ArticleMeta[] = [
     "author": "DJ Mondi",
     "contentType": "business",
     "experienceType": "research-based",
-    "wordCount": 3678,
-    "readingTime": 18
+    "hero": {
+      "src": "/articles/club-booth-4-cdj.jpg",
+      "alt": "A four-CDJ club booth with pink ceiling lighting and smiley-face slipmats",
+      "width": 1920,
+      "height": 1280,
+      "caption": "A four-deck booth is the wrong place to be anything less than fully present. Photo: Arnold Jaeger Werner, CC BY 2.0, via Wikimedia Commons."
+    },
+    "wordCount": 3736,
+    "readingTime": 19
   },
   {
     "code": "LEARN-044",
@@ -1687,7 +1771,14 @@ export const articles: ArticleMeta[] = [
     "contentType": "comparison",
     "experienceType": "research-based",
     "quickAnswer": "Rekordbox vs Serato for beginners: honest comparison of USB vs laptop club setups, stems support, and which software is right for your DJ style and goals.",
-    "wordCount": 2786,
+    "hero": {
+      "src": "/articles/cdj-2000-nexus-djm-900.jpg",
+      "alt": "Two Pioneer CDJ-2000nexus players and a DJM-900 Nexus mixer on a table",
+      "width": 1920,
+      "height": 1440,
+      "caption": "The club-standard rig this comparison revolves around: CDJ-2000nexus + DJM-900 Nexus. Photo: FASTILY, CC BY-SA 4.0, via Wikimedia Commons."
+    },
+    "wordCount": 2849,
     "readingTime": 14
   },
   {
@@ -1958,6 +2049,13 @@ export const articles: ArticleMeta[] = [
     "author": "DJ Mondi",
     "contentType": "business",
     "experienceType": "research-based",
+    "hero": {
+      "src": "/articles/wedding-reception-dancing.jpg",
+      "alt": "Guests dancing at a wedding reception",
+      "width": 1920,
+      "height": 1440,
+      "caption": "The moment clients are paying for — and the reason pricing varies so much. Photo: upyernoz, CC BY 2.0, via Wikimedia Commons."
+    },
     "wordCount": 2907,
     "readingTime": 15
   },

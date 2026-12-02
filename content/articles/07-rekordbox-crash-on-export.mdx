@@ -20,6 +20,12 @@ tested:
     - "macOS 14"
   environment: "Reproducible crash lab"
 quickAnswer: "rekordbox export crashes almost always trace back to a corrupt track in the playlist, a USB drive with the wrong file system, or a permissions issue after a macOS upgrade. Rule these out in this order before reinstalling anything."
+hero:
+  src: "/articles/ddj-rx-rekordbox-screen.jpg"
+  alt: "Pioneer DDJ-RX controller in a club with rekordbox running on the laptop screen above it"
+  width: 1620
+  height: 1100
+  caption: "rekordbox mid-set on a DDJ-RX. Export crashes happen at the preparation stage long before you ever see this screen. Photo: Jonn Leffmann, CC BY 3.0, via Wikimedia Commons."
 ---
 
 <Section id="why-this-happens" title="Why this happens" />
@@ -29,6 +35,8 @@ rekordbox export crashes almost always trace back to a corrupt track in the play
 <Note title="Rule these out first">A corrupt track is the #1 cause. If rekordbox consistently crashes at the same percentage, note which track it was exporting — that's your culprit.</Note>
 
 <Section id="step-1" title="Step 1 — check the USB drive format" />
+
+<ArticleImage src="/articles/cdj-2000-nexus-pair.jpg" alt="Two Pioneer CDJ-2000nexus players flanking a DJM-900 mixer" width={1920} height={1440} caption="The hardware your USB is destined for: CDJ-2000nexus players want a rekordbox database, not a folder of loose files. Photo: FASTILY, CC BY-SA 4.0, via Wikimedia Commons." />
 
 <Step n={1} title="Verify USB drive file system">
 

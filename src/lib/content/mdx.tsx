@@ -13,6 +13,8 @@
     <Note title="...">…</Note>                 NoteCallout (client)
     <Caution title="...">…</Caution>           CautionCallout (client)
     <Checklist items={[…]} />                  interactive Checklist (client)
+    <ArticleImage src="…" alt="…" width={n} height={n}
+      caption="…" />                             in-body photo (client)
 
   Plus standard markdown (GitHub-flavored): paragraphs, headings, lists,
   tables, task lists, blockquotes, inline code, fenced code, links.
@@ -35,6 +37,7 @@ import {
   CautionCallout,
   Checklist,
   ScrollFade,
+  ArticleImage,
 } from "@/components/panel/components";
 
 /* Section — renders exactly like the old BodyRenderer section heading:
@@ -227,6 +230,7 @@ const mdxComponents = {
   Note: NoteCallout,
   Caution: CautionCallout,
   Checklist,
+  ArticleImage,
   table: MdxTable,
 };
 

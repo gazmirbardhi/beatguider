@@ -5,27 +5,21 @@ import { FaceplateHeader, StickyNav } from "./chrome";
 import { SiteFooter } from "./footer";
 import { Screws } from "./components";
 import Link from "next/link";
-import { articles, gearDb } from "@/lib/content/data";
-import { updatedAt } from "@/lib/content/validate";
+import type { SiteStats } from "./site-stats";
 import type { ReactNode } from "react";
 
 /**
  * NotFoundClient — client wrapper for the 404 fault-report page.
  * Wraps in ThemeProvider so the faceplate ModeRocker works (same store
- * as the homepage).
+ * as the homepage). Receives the same build-time stats as the site
+ * shell (computed server-side in site-shell.tsx) so the LCD reads
+ * identically everywhere — without importing the content data modules.
  */
-export function NotFoundClient({ children }: { children?: ReactNode }) {
-  // Same counts as the site shell so the LCD reads identically everywhere.
-  const entryCount = articles.length + gearDb.length;
-  const lastPublish = articles.reduce(
-    (max, a) => (updatedAt(a) > max ? updatedAt(a) : max),
-    "0000-00-00"
-  );
-
+export function NotFoundClient({ stats, children }: { stats: SiteStats; children?: ReactNode }) {
   return (
     <ThemeProvider>
       <div className="min-h-screen flex flex-col panel-surface">
-        <FaceplateHeader entryCount={entryCount} lastPublish={lastPublish} />
+        <FaceplateHeader entryCount={stats.entryCount} lastPublish={stats.lastPublish} />
         <StickyNav
           items={[
             { label: "Gear", href: "/" },
@@ -36,7 +30,7 @@ export function NotFoundClient({ children }: { children?: ReactNode }) {
           ]}
         />
         <main id="main" className="flex-1">{children ?? <FaultReport />}</main>
-        <SiteFooter serial="2025-0000" />
+        <SiteFooter stats={stats} serial="2025-0000" />
       </div>
     </ThemeProvider>
   );
@@ -80,8 +74,8 @@ function FaultReport() {
                 <path d="M13 8H3M3 8L7 4M3 8L7 12" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round" />
               </svg>
             </Link>
-            <Link href="/#tools" className="hwbtn">Open tools</Link>
-            <Link href="/#fault-report" className="hwbtn">Fault report</Link>
+            <Link href="/tools" className="hwbtn">Open tools</Link>
+            <Link href="/fix" className="hwbtn">Fix guides</Link>
           </div>
         </div>
         <p className="mono text-xs mt-6 text-center" style={{ color: "var(--mut)" }}>

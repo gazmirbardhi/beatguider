@@ -1,11 +1,10 @@
-"use client";
-
 import Link from "next/link";
 import { ModuleCard } from "@/components/panel/components";
 import { articles } from "@/lib/content/data";
 
 /* ════════════════════════════════════════════════════════════════
-   AuthorPage — dedicated author page.
+   AuthorPage — dedicated author page. SERVER COMPONENT (no hooks, no
+   event handlers); interactive islands like ModuleCard stay client.
    Lists all articles by the author. Honest about BeatGuider being
    operated by a working DJ — no fabricated biographies, venues, or
    years of experience (spec §11).
@@ -46,11 +45,22 @@ export function AuthorPage({
             {/* Author avatar — real profile photo for DJ Mondi */}
             <div className="electronics w-20 h-20 flex items-center justify-center shrink-0 relative overflow-hidden rounded-full border border-(--line)">
               {isMondi ? (
-                <img
-                  src="/images/author/dj-mondi.jpeg"
-                  alt="DJ Mondi"
-                  className="w-full h-full object-cover"
-                />
+                /* Optimized AVIF/WebP companions instead of the 59 KB JPEG
+                   (see scripts/optimize-images.ts). Portrait fills the
+                   reserved 80px electronics circle. */
+                <picture>
+                  <source srcSet="/images/author/dj-mondi.avif" type="image/avif" />
+                  <source srcSet="/images/author/dj-mondi.webp" type="image/webp" />
+                  <img
+                    src="/images/author/dj-mondi.jpeg"
+                    alt="DJ Mondi"
+                    width={1080}
+                    height={1080}
+                    loading="lazy"
+                    decoding="async"
+                    className="w-full h-full object-cover"
+                  />
+                </picture>
               ) : (
                 <span
                   className="font-(family-name:--font-chakra) font-bold text-2xl"

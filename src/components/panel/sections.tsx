@@ -1,7 +1,6 @@
 "use client";
 
 import {
-  ModuleCard,
   TestedBadge,
   ResearchBadge,
   LongTermBadge,
@@ -28,14 +27,14 @@ import {
   ErrorLog,
 } from "./components";
 import { SpectrumAnalyzer, Knob, RivetRow } from "./decorative";
-import { gearDb, articles, freshnessStatus, buildValidationChecks } from "@/lib/content/data";
+import { gearDb, articles, buildValidationChecks } from "@/lib/content/data";
 
 /* ════════════════════════════════════════════════════════════════
    Panel sections still in service:
-   - FaultReport — popular troubleshooting guides (404 page + reference)
    - StyleGuideSection — living component reference (/style-guide)
-   (The legacy homepage section set was removed — the homepage now
-   renders src/components/panel/home-sections.tsx.)
+   (The legacy homepage section set and the old FaultReport section
+   were removed — the homepage renders src/components/panel/
+   home-sections.tsx and the 404 page has its own FaultReport.)
    ════════════════════════════════════════════════════════════════ */
 
 function SectionLabel({ code, title, kicker }: { code?: string; title: string; kicker?: string }) {
@@ -59,30 +58,6 @@ function SectionFrame({ id, children, className = "" }: { id: string; children: 
     <section id={id} className={`chassis-seam py-10 sm:py-14 ${className}`} style={{ borderTop: "1px solid var(--line)" }}>
       <div className="mx-auto max-w-7xl px-4 sm:px-6">{children}</div>
     </section>
-  );
-}
-
-/* ─── FAULT REPORT — popular troubleshooting guides ─── */
-export function FaultReport() {
-  const fixes = articles.filter((a) => a.category === "fix").slice(0, 4);
-  return (
-    <SectionFrame id="fault-report">
-      <SectionLabel code="SEC-01" title="Fault report" kicker="popular troubleshooting" />
-      <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-        {fixes.map((a) => (
-          <ModuleCard
-            key={a.code}
-            code={a.code}
-            title={a.title}
-            subtitle={a.description}
-            led={freshnessStatus(a) === "stale" ? "r" : "a"}
-            accent="r"
-            href={`/${a.category}/${a.slug}`}
-            meta={`Updated ${a.updatedDate ?? a.publishedDate} · ${a.experienceType}`}
-          />
-        ))}
-      </div>
-    </SectionFrame>
   );
 }
 

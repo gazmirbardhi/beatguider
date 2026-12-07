@@ -266,8 +266,9 @@ export function personJsonLd(
 }
 
 /* ─── Sitemap manifest — every indexable route, derived from real data ───
-   /style-guide is intentionally excluded (internal design reference,
-   disallowed in robots.txt). */
+   /style-guide is intentionally excluded (internal design reference —
+   kept out of search indexes by its page-level meta noindex; robots.txt
+   deliberately allows crawling so engines can read that noindex). */
 type SitemapFrequency = "daily" | "weekly" | "monthly" | "yearly";
 
 type SitemapEntry = {

@@ -5,6 +5,7 @@ import { StickyNav } from "./chrome";
 import { SiteFooter, SearchOverlay, ShortcutsHelp } from "./footer";
 import { ThemeProvider, useTheme } from "./theme-toggle";
 import { BootSplash, LedChase, ScrollToTopButton, PostSequence } from "./decorative";
+import type { SiteStats } from "./site-stats";
 
 /**
  * HomePageClient — the client interactivity shell for the / route.
@@ -12,16 +13,20 @@ import { BootSplash, LedChase, ScrollToTopButton, PostSequence } from "./decorat
  * nav button + keyboard shortcuts (⌘K, ?, T, Esc, /). Wraps everything
  * in ThemeProvider so the faceplate rocker and the reader-bar toggle
  * stay in sync (single source of truth for mode). Renders a one-shot
- * BootSplash on first session load (reduced-motion safe).
+ * BootSplash on first session load (reduced-motion safe). Receives the
+ * build-time stats from the server homepage (same shape as SiteShell)
+ * so no client code imports the content data modules.
  */
 export function HomePageClient({
   faceplate,
   nav,
+  stats,
   validationErrors,
   children,
 }: {
   faceplate: ReactNode;
   nav: { label: string; href: string }[];
+  stats: SiteStats;
   validationErrors: { code: string; field: string; message: string }[];
   children: ReactNode;
 }) {
@@ -55,7 +60,7 @@ export function HomePageClient({
           </div>
         )}
 
-        <SiteFooter />
+        <SiteFooter stats={stats} />
         <ScrollToTopButton />
 
         <SearchOverlay open={searchOpen} setOpen={setSearchOpen} />

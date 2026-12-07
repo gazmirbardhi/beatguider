@@ -1,10 +1,10 @@
-"use client";
-
 import Link from "next/link";
 import { SpecPlate, Screws, SpecTable, SourcesList } from "./components";
 
 /* ════════════════════════════════════════════════════════════════
    StaticPage — shared template for editorial / policy pages.
+   SERVER COMPONENT (no hooks, no event handlers) — the PANEL islands
+   it embeds (SpecTable/Screws/etc.) stay client components.
    Renders a title + body prose in the PANEL aesthetic. Used by
    /about/, /how-we-test/, /editorial-policy/, /corrections-policy/,
    /affiliate-disclosure/, /privacy/, /contact/, /style-guide/.

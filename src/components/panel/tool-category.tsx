@@ -1,7 +1,4 @@
-"use client";
-
 import Link from "next/link";
-import { gearDb } from "@/lib/content/data";
 import {
   BpmCalculator,
   CamelotCalculator,
@@ -13,14 +10,18 @@ import {
   DjFeeCalculator,
   CuePointCalculator,
 } from "./tools";
+import type { GearEntry } from "@/lib/content/types";
 
 /* ════════════════════════════════════════════════════════════════
-   ToolCategoryPage — the dedicated /tools page.
-   Organizes all 9 tools into categories, with clear descriptions.
-   Each tool is a full-width rack unit, easy to use on mobile.
+   ToolCategoryPage — the dedicated /tools page. SERVER COMPONENT (no
+   hooks of its own); the interactive rack units it lays out stay
+   client islands. Organizes all 9 tools into categories, with clear
+   descriptions. Each tool is a full-width rack unit, easy to use on
+   mobile. Receives the gear database as a prop from the server page
+   so no client tool code imports the content data layer.
    ════════════════════════════════════════════════════════════════ */
 
-export function ToolCategoryPage() {
+export function ToolCategoryPage({ gear }: { gear: GearEntry[] }) {
   return (
     <div>
       {/* Hero header */}
@@ -127,7 +128,7 @@ export function ToolCategoryPage() {
             <span className="silk" style={{ color: "var(--mut)" }}>— gear head-to-head</span>
           </div>
           <div className="grid grid-cols-1 gap-4">
-            <GearDueler gear={gearDb} />
+            <GearDueler gear={gear} />
           </div>
         </div>
       </section>

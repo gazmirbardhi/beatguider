@@ -13,7 +13,7 @@ import type { ArticleMeta } from "../types";
 
 /* UTC date this file was generated — the deterministic "as of" reference
    for freshnessStatus(). Day precision: freshness windows are in months. */
-export const GENERATED_AT = "2026-12-02";
+export const GENERATED_AT = "2026-12-05";
 
 export const articles: ArticleMeta[] = [
   {

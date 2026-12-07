@@ -1,7 +1,8 @@
 import { NotFoundClient } from "@/components/panel/not-found-client";
+import { siteStats } from "@/components/panel/site-shell";
 
 export default function NotFound() {
-  return <NotFoundClient />;
+  return <NotFoundClient stats={siteStats()} />;
 }
 
 export const metadata = {

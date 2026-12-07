@@ -1,13 +1,11 @@
-"use client";
-
 import Link from "next/link";
 import { ModuleCard } from "./components";
-import { Screws, TapeEdgeLabel } from "./components";
-import { articles, gearDb, gearHref, freshnessStatus } from "@/lib/content/data";
+import { articles, gearDb, gearHref } from "@/lib/content/data";
 import { categoryName } from "@/lib/content/categories";
 
 /* ════════════════════════════════════════════════════════════════
-   CategoryIndex — shared category listing page.
+   CategoryIndex — shared category listing page. SERVER COMPONENT
+   (no hooks, no event handlers); the ModuleCard islands stay client.
    Renders a grid of article module cards for a given category,
    with a header plate + count. Used by /fix/, /gear/, /software/,
    /learn/, /mobile-dj/, /compare/.

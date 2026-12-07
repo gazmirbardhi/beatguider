@@ -7,7 +7,8 @@ export const dynamic = "force-static";
 
 /* Dynamic sitemap — derived from the real content layer at build time.
    Every article, category index, author page and static page is included;
-   /style-guide and /api are intentionally excluded (see robots.txt).
+   /style-guide is intentionally excluded (meta-noindexed internal design
+   reference; robots.txt allows crawling so the noindex is discoverable).
    Static-export compatible: emits /sitemap.xml at build. */
 export default function sitemap(): MetadataRoute.Sitemap {
   return sitemapEntries().map((e) => ({

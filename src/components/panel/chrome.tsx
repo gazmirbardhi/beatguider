@@ -148,8 +148,10 @@ export function LcdStatus({
   );
 }
 /* ───────────────────────── STICKY HARDWARE NAV ─────────────────────────
-   GEAR / SOFTWARE / FIX / LEARN / SEARCH — 44px targets, active amber,
-   SEARCH focuses the search module.
+   GEAR / SOFTWARE / FIX / LEARN / SEARCH — 44px targets, SEARCH focuses
+   the search module. (The old IntersectionObserver "active section"
+   highlight is gone: nav hrefs are routes, never #anchors, so it could
+   never fire.)
 */
 export function StickyNav({
   items,
@@ -158,31 +160,11 @@ export function StickyNav({
   items: { label: string; href: string; code?: string }[];
   onSearchClick?: () => void;
 }) {
-  const [active, setActive] = useState<string>("");
   // edge-fade state — masks the scrolling item list instead of painting a
   // gradient overlay (the nav bar is translucent + backdrop-blurred, so a
   // solid gradient patch read as a smudge, and covered the bottom border).
   const ulRef = useRef<HTMLUListElement>(null);
   const [edge, setEdge] = useState({ scrollable: false, start: true, end: true });
-
-  useEffect(() => {
-    // observe sections to highlight active nav
-    const ids = items.map((i) => i.href.replace("#", ""));
-    const obs = new IntersectionObserver(
-      (entries) => {
-        const visible = entries
-          .filter((e) => e.isIntersecting)
-          .sort((a, b) => b.intersectionRatio - a.intersectionRatio);
-        if (visible[0]) setActive("#" + visible[0].target.id);
-      },
-      { rootMargin: "-112px 0px -60% 0px", threshold: [0, 0.25, 0.5, 1] }
-    );
-    ids.forEach((id) => {
-      const el = document.getElementById(id);
-      if (el) obs.observe(el);
-    });
-    return () => obs.disconnect();
-  }, [items]);
 
   useEffect(() => {
     const el = ulRef.current;
@@ -225,17 +207,13 @@ export function StickyNav({
           }
         >
           {items.map((it) => {
-            const isActive = active === it.href;
             return (
               <li key={it.href} className="shrink-0">
                 <a
                   href={it.href}
-                  className={`relative flex items-center gap-2 px-3 sm:px-4 h-11 font-(family-name:--font-chakra) text-xs sm:text-sm font-semibold tracking-wider uppercase transition-colors ${isActive ? "text-amber" : "text-text hover:text-(--text2)"}`}
+                  className="relative flex items-center gap-2 px-3 sm:px-4 h-11 font-(family-name:--font-chakra) text-xs sm:text-sm font-semibold tracking-wider uppercase transition-colors text-text hover:text-(--text2)"
                 >
-                  {isActive && (
-                    <span className="absolute left-2 top-1.5 w-1 h-1 rounded-full led led-a" aria-hidden="true" />
-                  )}
-                  <span className={isActive ? "ml-2" : ""}>{it.label}</span>
+                  <span>{it.label}</span>
                 </a>
               </li>
             );

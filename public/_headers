@@ -1,34 +1,52 @@
 # BeatGuider — Cloudflare Pages header rules
 # Path alone on its own line; headers indented below it.
 # Cloudflare supports only `*` and `:placeholder` — no `:path*`, no `:folder(...)`.
+#
+# ORDERING MATTERS: Pages applies ALL matching rules and merges their
+# headers; a duplicate header name is comma-joined unless a LATER rule
+# detaches it with "!Header". So the catch-all sits FIRST, and every asset
+# rule below it detaches its Cache-Control before setting its own. (A
+# detach placed above the rule it is meant to override has no effect.)
+# HTML routes match only the catch-all, so pages keep must-revalidate and
+# deploys are picked up immediately. Image rules intentionally cover dirs
+# with no HTML routes (/images, /articles, /og, /_next/static) — a
+# /gear/* image rule was removed because /gear/<slug> article pages would
+# match it too; public/gear photos are currently unreferenced and fall
+# back to the catch-all.
+
+# HTML + everything else — must revalidate so deploys are picked up
+# immediately. Also the baseline security headers for every response.
+/*
+  Cache-Control: public, max-age=0, must-revalidate
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+  Permissions-Policy: camera=(), microphone=(), geolocation=(), interest-cohort=()
 
 # Fingerprinted build assets — safe to cache forever
 /_next/static/*
+  !Cache-Control
   Cache-Control: public, max-age=31536000, immutable
 
 # Build-time generated OG images (PNG only — crawlers fetch og:image as the
-# exact URL, so there is nothing to content-negotiate)
+# exact URL, so there is nothing to content-negotiate). Card filenames are
+# slugs, NOT content hashes, and scripts/gen-og.ts rewrites a card whenever
+# its article changes — so no immutable caching: browsers re-check hourly,
+# the edge holds a card for a day.
 /og/*
-  Cache-Control: public, max-age=31536000, immutable
+  !Cache-Control
+  Cache-Control: public, max-age=3600, s-maxage=86400
 
-# Author photos + article images — long cache, AVIF/WebP via <picture>
+# Author photos + article photos — long cache, AVIF/WebP via <picture>
 /images/*
+  !Cache-Control
   Cache-Control: public, max-age=31536000, immutable
   Vary: Accept
 
-# Article + gear photos — long cache, AVIF/WebP via <picture>
 /articles/*
-/gear/*
+  !Cache-Control
   Cache-Control: public, max-age=31536000, immutable
   Vary: Accept
 
 # llms.txt — spec recommends text/markdown so agents parse it as Markdown
 /llms.txt
   Content-Type: text/markdown; charset=utf-8
-
-# HTML — must revalidate so deploys are picked up immediately
-/*
-  Cache-Control: public, max-age=0, must-revalidate
-  X-Content-Type-Options: nosniff
-  Referrer-Policy: strict-origin-when-cross-origin
-  Permissions-Policy: camera=(), microphone=(), geolocation=(), interest-cohort=()

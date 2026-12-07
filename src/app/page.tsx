@@ -3,9 +3,11 @@ import {
   StickyNav,
 } from "@/components/panel/chrome";
 import { HomePageClient } from "@/components/panel/home-page-client";
-import { SimplifiedHero, LatestArticles, CategoryBrowser, SimpleNewsletterCta } from "@/components/panel/home-sections";
+import { SimplifiedHero, LatestArticles, CategoryBrowser } from "@/components/panel/home-sections";
+import { SimpleNewsletterCta } from "@/components/panel/newsletter-cta";
 import { articles, validateContent, gearDb } from "@/lib/content/data";
 import { navCategories } from "@/lib/content/categories";
+import { siteStats } from "@/components/panel/site-shell";
 import { pageMetadata, websiteJsonLd } from "@/lib/seo";
 import { updatedAt } from "@/lib/content/validate";
 
@@ -43,6 +45,7 @@ export default function HomePage() {
     <HomePageClient
       faceplate={<FaceplateHeader entryCount={entryCount} lastPublish={lastPublish} />}
       nav={navItems}
+      stats={siteStats()}
       validationErrors={validationErrors}
     >
       <script

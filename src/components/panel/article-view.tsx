@@ -18,7 +18,7 @@ import {
   ArticleImage,
 } from "./components";
 import { ReaderBar } from "./chrome";
-import { freshnessStatus, gearDb, articles, type ArticleMeta } from "@/lib/content/data";
+import type { ArticleMeta } from "@/lib/content/types";
 import { categoryName } from "@/lib/content/categories";
 
 /* ════════════════════════════════════════════════════════════════
@@ -38,10 +38,19 @@ export function ArticleView({
   article,
   body,
   toc,
+  freshness,
+  relatedArticles,
+  nextArticle,
 }: {
   article: ArticleMeta;
   body: ReactNode;
   toc: { id: string; label: string; n: string }[];
+  /* freshness / related / next are resolved on the server (see
+     render-article.tsx) and passed in, so this client component never
+     imports the article data module. */
+  freshness: "fresh" | "recheck" | "stale";
+  relatedArticles: ArticleMeta[];
+  nextArticle?: ArticleMeta;
 }) {
   const [active, setActive] = useState<string>("");
 
@@ -71,16 +80,6 @@ export function ArticleView({
   // reading time — computed from the MDX body's real word count at build
   // time (scripts/gen-content.ts), never hand-written per spec §8
   const readingTime = article.readingTime;
-
-  // find related gear
-  const relatedGear = (article.relatedGear ?? [])
-    .map((code) => gearDb.find((g) => g.code === code))
-    .filter(Boolean);
-
-  // find related articles (manually specified → topic relationships)
-  const relatedArticles = (article.relatedArticles ?? [])
-    .map((slug) => articles.find((a) => a.slug === slug))
-    .filter(Boolean);
 
   // Spec-plate rows — only rows backed by real article data render.
   // Articles without tested/difficulty/time frontmatter show no spec
@@ -131,7 +130,7 @@ export function ArticleView({
             )}
             {/* Freshness derives from real dates (lastVerified ?? updatedDate
                 ?? publishedDate) via freshnessStatus() — see data.ts. */}
-            <FreshnessIndicator status={freshnessStatus(article)} />
+            <FreshnessIndicator status={freshness} />
           </div>
           <h1
             className="font-(family-name:--font-chakra) font-bold text-2xl sm:text-3xl lg:text-4xl leading-tight mb-3"
@@ -146,11 +145,23 @@ export function ArticleView({
           <div className="flex flex-wrap items-center gap-x-3 gap-y-1.5 text-xs mono mb-5" style={{ color: "var(--panel-silk-muted)" }}>
             <span className="whitespace-nowrap flex items-center gap-1.5">
               {article.author.toLowerCase().replace(/\s+/g, "-") === "dj-mondi" ? (
-                <img
-                  src="/images/author/dj-mondi.jpeg"
-                  alt="DJ Mondi"
-                  className="w-4 h-4 rounded-full object-cover border border-(--line)"
-                />
+                /* Tiny byline avatar served from the optimized AVIF/WebP
+                   companions (4.7 KB vs the 59 KB JPEG). fetchPriority="low"
+                   also stops React's SSR image-preload from emitting a head
+                   <link> that would compete with the LCP hero preload. */
+                <picture>
+                  <source srcSet="/images/author/dj-mondi.avif" type="image/avif" />
+                  <source srcSet="/images/author/dj-mondi.webp" type="image/webp" />
+                  <img
+                    src="/images/author/dj-mondi.jpeg"
+                    alt="DJ Mondi"
+                    width={1080}
+                    height={1080}
+                    loading="eager"
+                    fetchPriority="low"
+                    className="w-4 h-4 rounded-full object-cover border border-(--line)"
+                  />
+                </picture>
               ) : null}
               By <Link href={`/author/${article.author.toLowerCase().replace(/\s+/g, "-")}`} className="hover:text-amber tap" style={{ color: "var(--text2)" }}>{article.author}</Link></span>
             <span className="whitespace-nowrap">· Published {article.publishedDate}</span>
@@ -270,17 +281,16 @@ export function ArticleView({
         )}
 
         {/* Next article CTA — keeps readers on the site, lowers bounce rate */}
-        <NextArticleCta currentArticle={article} />
+        <NextArticleCta nextArticle={nextArticle} />
       </article>
     </>
   );
 }
 
-/* Next article CTA — suggests the next article to read */
-function NextArticleCta({ currentArticle }: { currentArticle: ArticleMeta }) {
-  // find the next article in the same category, or wrap around
-  const sameCategory = articles.filter((a) => a.category === currentArticle.category && a.slug !== currentArticle.slug);
-  const nextArticle = sameCategory[0] ?? articles.find((a) => a.slug !== currentArticle.slug);
+/* Next article CTA — suggests the next article to read. The candidate is
+   resolved on the server (first other article of the same category, else
+   any other article) and passed in as a prop. */
+function NextArticleCta({ nextArticle }: { nextArticle?: ArticleMeta }) {
   if (!nextArticle) return null;
 
   return (

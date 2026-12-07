@@ -33,7 +33,7 @@ Machine-readable summary for AI crawlers (LLMs, search agents, indexing bots). L
 
 - [RSS feed](https://beatguider.com/feed.xml): all 84 published articles
 - [Sitemap](https://beatguider.com/sitemap.xml): 100 URLs, HTTPS
-- [Robots.txt](https://beatguider.com/robots.txt): crawl policy — everything allowed except /style-guide (noindexed internal design reference)
+- [Robots.txt](https://beatguider.com/robots.txt): crawl policy — everything allowed; the internal design reference /style-guide is excluded from search indexes by its page meta noindex
 
 ## Structured data
 

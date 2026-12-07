@@ -1,7 +1,4 @@
 @import "tailwindcss";
-@import "tw-animate-css";
-
-@custom-variant dark (&:is(.dark *));
 
 /*
   BeatGuider.com — PANEL DESIGN SYSTEM
@@ -1056,25 +1053,6 @@ html { scroll-behavior: smooth; }
   box-shadow: 0 0 3px var(--amber);
 }
 
-/* ─── Subtle grid texture for plate backgrounds ─── */
-.grid-texture {
-  background-image:
-    linear-gradient(var(--line) 1px, transparent 1px),
-    linear-gradient(90deg, var(--line) 1px, transparent 1px);
-  background-size: 24px 24px;
-  background-position: -1px -1px;
-  opacity: 0.4;
-}
-
-/* ─── Animated cursor blink for LCD readouts ─── */
-@keyframes lcd-cursor {
-  0%, 49% { opacity: 1; }
-  50%, 100% { opacity: 0; }
-}
-.lcd-cursor {
-  animation: lcd-cursor 1s steps(1) infinite;
-}
-
 /* ─── Fault-line pulse for ERR states ─── */
 @keyframes err-pulse {
   0%, 100% { box-shadow: 0 0 6px var(--vu-r), 0 0 12px rgba(255, 68, 68, 0.5), inset 0 0 0 1px rgba(0, 0, 0, 0.4); }
@@ -1082,22 +1060,13 @@ html { scroll-behavior: smooth; }
 }
 .led-r-pulse { animation: err-pulse 1.2s ease-in-out infinite; }
 
-/* ─── Glow ring for winner cards ─── */
-@keyframes winner-glow {
-  0%, 100% { box-shadow: 0 0 0 1px var(--amber), 0 0 16px rgba(255, 176, 0, 0.25); }
-  50% { box-shadow: 0 0 0 1px var(--amber), 0 0 24px rgba(255, 176, 0, 0.45); }
-}
-.winner-glow { animation: winner-glow 2.4s ease-in-out infinite; }
-
 /* ─── Tabular number alignment for LCD digits ─── */
 .tabular-nums { font-variant-numeric: tabular-nums; }
 
 /* ─── Reduced motion: pause all the new animations ─── */
 @media (prefers-reduced-motion: reduce) {
   .spec-bar { animation: none; height: 60% !important; }
-  .lcd-cursor { animation: none; opacity: 1; }
   .led-r-pulse { animation: none; }
-  .winner-glow { animation: none; }
   .boot-on-load { animation: none; opacity: 1; }
   .led-chase { animation: none; }
   .modcard-scan { animation: none; opacity: 0; }
@@ -1163,15 +1132,6 @@ html { scroll-behavior: smooth; }
     0 -1px 0 rgba(255, 255, 255, 0.04);
 }
 
-/* ─── Pulse-ring for winner verdict plate ─── */
-@keyframes verdict-pulse {
-  0%, 100% { border-color: var(--amber); box-shadow: 0 0 0 0 rgba(255, 176, 0, 0.3); }
-  50% { border-color: var(--amber); box-shadow: 0 0 0 4px rgba(255, 176, 0, 0.15); }
-}
-.verdict-pulse {
-  animation: verdict-pulse 2.4s ease-in-out infinite;
-}
-
 /* ─── Wire-grid background for electronics modules (subtle) ───
    Adds a faint grid behind LCD content, like a scope graticule. */
 .electronics::after {
@@ -1189,17 +1149,6 @@ html { scroll-behavior: smooth; }
 /* keep content above both ::before (scanlines) and ::after (grid) */
 .electronics > * { z-index: 2; }
 
-/* ─── Power-on flicker for LCD readouts on mount ─── */
-@keyframes lcd-power-on {
-  0% { opacity: 0; filter: brightness(2); }
-  20% { opacity: 1; filter: brightness(1.8); }
-  40% { opacity: 0.6; filter: brightness(0.8); }
-  100% { opacity: 1; filter: brightness(1); }
-}
-.lcd-power-on {
-  animation: lcd-power-on 500ms ease-out 1;
-}
-
 /* ─── Tab focus ring enhancement for hardware buttons ─── */
 .hwbtn:focus-visible {
   outline: 2px solid var(--amber);
@@ -1212,8 +1161,6 @@ html { scroll-behavior: smooth; }
   .led-chase { animation: none; }
   .modcard-scan { animation: none; opacity: 0; }
   .diagchip:hover { animation: none; }
-  .verdict-pulse { animation: none; }
-  .lcd-power-on { animation: none; opacity: 1; }
   .modcard:hover .modcard-scan { animation: none; opacity: 0; }
 }
 
@@ -1311,30 +1258,6 @@ html { scroll-behavior: smooth; }
   animation: vu-pulse 2.5s ease-in-out infinite;
 }
 
-/* ─── Recessed plate title (for spec-plate headings) ───
-   Deeper engraving effect with amber edge highlight. */
-.engraved-deep {
-  text-shadow:
-    0 1px 0 rgba(0, 0, 0, 0.9),
-    0 -1px 0 rgba(255, 176, 0, 0.08),
-    0 0 8px rgba(255, 176, 0, 0.15);
-}
-
-/* ─── Glowing amber edge for active nav ─── */
-.nav-active-edge {
-  position: relative;
-}
-.nav-active-edge::after {
-  content: "";
-  position: absolute;
-  bottom: -1px;
-  left: 8px;
-  right: 8px;
-  height: 1px;
-  background: var(--amber);
-  box-shadow: 0 0 6px var(--amber);
-}
-
 /* ─── Reduced motion additions ─── */
 @media (prefers-reduced-motion: reduce) {
   .signal-flow::after { animation: none; opacity: 0.6; left: 50%; }
@@ -1372,22 +1295,6 @@ html { scroll-behavior: smooth; }
   opacity: 0.3;
   pointer-events: none;
   border-bottom: 1px solid var(--line);
-}
-
-/* ─── Animated REC indicator ───
-   A red blinking dot + "REC" label, like a tape recorder. For the
-   Lab Activity feed. Paused under reduced-motion. */
-@keyframes rec-blink {
-  0%, 49% { opacity: 1; }
-  50%, 100% { opacity: 0.25; }
-}
-.rec-indicator {
-  display: inline-flex;
-  align-items: center;
-  gap: 4px;
-}
-.rec-indicator .led {
-  animation: rec-blink 1.2s steps(1) infinite;
 }
 
 /* ─── Power-supply LED bank ───
@@ -1448,7 +1355,6 @@ html { scroll-behavior: smooth; }
 
 /* ─── Reduced motion additions ─── */
 @media (prefers-reduced-motion: reduce) {
-  .rec-indicator .led { animation: none; opacity: 1; }
   .led-hum { animation: none; }
 }
 
@@ -1496,26 +1402,6 @@ html { scroll-behavior: smooth; }
     inset 0 -2px 2px rgba(0, 0, 0, 0.6),
     inset 12px 12px 20px -10px rgba(0, 0, 0, 0.7),
     inset -12px -12px 20px -10px rgba(0, 0, 0, 0.7) !important;
-}
-
-/* ─── Temperature readout (decorative, clearly illustrative) ───
-   A small LCD segment showing a temperature value, like equipment
-   thermal monitoring. Not a measurement — clearly decorative. */
-.temp-readout {
-  display: inline-flex;
-  align-items: center;
-  gap: 4px;
-  padding: 2px 6px;
-  border-radius: 2px;
-  background: var(--disp);
-  border: 1px solid var(--disp-b);
-}
-.temp-readout .temp-bar {
-  width: 3px;
-  height: 8px;
-  background: var(--vu-g);
-  border-radius: 1px;
-  box-shadow: 0 0 3px var(--vu-g);
 }
 
 /* ─── Chassis seam line ───
@@ -1577,33 +1463,6 @@ html { scroll-behavior: smooth; }
   right: 4px;
   border-width: 0 1.5px 1.5px 0;
   border-bottom-right-radius: 2px;
-}
-
-/* ─── Battery readout ───
-   A small LCD segment showing a battery level, like equipment backup
-   power monitoring. Decorative. */
-.battery-readout {
-  display: inline-flex;
-  align-items: center;
-  gap: 4px;
-  padding: 2px 6px;
-  border-radius: 2px;
-  background: var(--disp);
-  border: 1px solid var(--disp-b);
-}
-.battery-cells {
-  display: inline-flex;
-  gap: 1px;
-}
-.battery-cells span {
-  width: 3px;
-  height: 8px;
-  background: var(--disp-b);
-  border-radius: 1px;
-}
-.battery-cells span.on {
-  background: var(--vu-g);
-  box-shadow: 0 0 2px var(--vu-g);
 }
 
 /* ─── Screw tighten animation on mount ───
@@ -1760,19 +1619,6 @@ html { scroll-behavior: smooth; }
   box-shadow: 0 0 6px var(--amber);
 }
 
-/* ─── SPIN UP indicator ───
-   A brief amber "SPIN UP" pulse on gear cards when they mount,
-   like a platter spinning up to speed. One-shot. Reduced-motion: no-op. */
-@keyframes spin-up {
-  0% { opacity: 0; transform: scale(0.8); }
-  30% { opacity: 1; transform: scale(1); }
-  100% { opacity: 0; transform: scale(1); }
-}
-.spin-up-badge {
-  animation: spin-up 1.2s ease-out 1;
-  animation-delay: 300ms;
-}
-
 /* ─── LOAD bar ───
    An animated progress bar that fills + resets, like a CPU load
    indicator. For the footer. Paused under reduced-motion. */
@@ -1813,7 +1659,6 @@ html { scroll-behavior: smooth; }
 /* ─── Reduced motion additions ─── */
 @media (prefers-reduced-motion: reduce) {
   .vu-needle { transition: none; }
-  .spin-up-badge { animation: none; opacity: 0; }
   .load-bar::before { animation: none; width: 60%; }
   .data-bus::before { animation: none; }
 }
@@ -1825,70 +1670,6 @@ html { scroll-behavior: smooth; }
    - SIGNAL waveform on the newsletter CTA (decorative audio wave)
    - Subtle power-LED breathing on the scroll-to-top button
    ════════════════════════════════════════════════════════════════ */
-
-/* ─── VU meter peak-hold marker ───
-   A small amber tick mark that holds the peak position briefly,
-   like the peak-hold indicator on a real analog VU meter. */
-@keyframes peak-decay {
-  0% { opacity: 1; }
-  100% { opacity: 0.3; }
-}
-.vu-peak {
-  position: absolute;
-  top: -2px;
-  bottom: -2px;
-  width: 1px;
-  background: var(--amber);
-  box-shadow: 0 0 4px var(--amber);
-  z-index: 4;
-  pointer-events: none;
-  animation: peak-decay 2s ease-out 1;
-}
-
-/* ─── SYNC indicator on theme toggle ───
-   A brief amber pulse when the theme switches, like a sync LED
-   on networking equipment during a link negotiation. */
-@keyframes sync-flash {
-  0% { opacity: 0; transform: scale(0.5); }
-  30% { opacity: 1; transform: scale(1.2); }
-  100% { opacity: 0; transform: scale(1); }
-}
-.sync-flash {
-  animation: sync-flash 500ms ease-out 1;
-}
-
-/* ─── SIGNAL waveform ───
-   A decorative audio-waveform line that animates, like a scope
-   trace. For the newsletter CTA. Paused under reduced-motion. */
-@keyframes wave-trace {
-  0% { background-position: 0 0; }
-  100% { background-position: -100px 0; }
-}
-.signal-wave {
-  height: 16px;
-  background-image:
-    repeating-linear-gradient(
-      90deg,
-      transparent 0px,
-      transparent 9px,
-      var(--amber) 9px,
-      var(--amber) 10px,
-      transparent 10px,
-      transparent 19px,
-      var(--amber) 19px,
-      var(--amber) 20px
-    ),
-    repeating-linear-gradient(
-      90deg,
-      transparent 0px,
-      transparent 4px,
-      rgba(255, 176, 0, 0.3) 4px,
-      rgba(255, 176, 0, 0.3) 5px
-    );
-  background-size: 100px 16px, 100px 16px;
-  opacity: 0.6;
-  animation: wave-trace 3s linear infinite;
-}
 
 /* ─── Power-LED breathing on scroll-to-top ───
    The scroll-to-top button's LED breathes slowly while visible,
@@ -1903,9 +1684,6 @@ html { scroll-behavior: smooth; }
 
 /* ─── Reduced motion additions ─── */
 @media (prefers-reduced-motion: reduce) {
-  .vu-peak { animation: none; opacity: 0.6; }
-  .sync-flash { animation: none; opacity: 0; }
-  .signal-wave { animation: none; }
   .scroll-top-led { animation: none; }
 }
 
@@ -1957,8 +1735,7 @@ html { scroll-behavior: smooth; }
   .lcd-ghost {
     text-shadow: none;
   }
-  .engraved,
-  .engraved-deep {
+  .engraved {
     text-shadow: none;
   }
   /* sharpen LCD text — prevent subpixel rounding blur */
@@ -1966,36 +1743,6 @@ html { scroll-behavior: smooth; }
     -webkit-font-smoothing: antialiased;
     text-rendering: optimizeLegibility;
   }
-}
-
-/* ════════════════════════════════════════════════════════════════
-   ARTICLE PAGE STYLES — for the multi-page blog routes
-   ════════════════════════════════════════════════════════════════ */
-
-/* article hero — the top of every article page */
-.article-hero {
-  border-bottom: 1px solid var(--line);
-}
-
-/* article body container — readable measure */
-.article-body {
-  max-width: 68ch;
-  margin: 0 auto;
-}
-
-/* category index grid */
-.category-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
-  gap: 1rem;
-}
-
-/* author page header */
-.author-header {
-  display: flex;
-  align-items: center;
-  gap: 1.5rem;
-  flex-wrap: wrap;
 }
 
 /* ─── Tap-target expansion (WCAG 2.2 §2.5.8 — 24px minimum) ───

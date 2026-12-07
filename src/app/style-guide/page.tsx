@@ -3,8 +3,9 @@ import { StaticPage } from "@/components/panel/static-page";
 import { StyleGuideSection } from "@/components/panel/sections";
 
 /* Internal design reference — intentionally excluded from search indexes.
-   Also disallowed in robots.txt; the meta noindex is the stronger guard
-   (a robots.txt Disallow alone can leave a URL-only index entry). */
+   The guard is the page-level meta noindex (the stronger mechanism — a
+   robots.txt Disallow alone can leave a URL-only index entry), which is
+   why robots.txt stays permissive and lets crawlers read this page. */
 export const metadata = {
   title: "Style guide",
   description: "BeatGuider PANEL design system — living component reference.",

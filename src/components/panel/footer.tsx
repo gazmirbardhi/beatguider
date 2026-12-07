@@ -5,7 +5,8 @@ import { useRouter } from "next/navigation";
 import { useState, useEffect, useRef, useMemo } from "react";
 import { SearchModule } from "./components";
 import { LiveClock } from "./decorative";
-import { buildSearchIndex, articles, gearDb, GENERATED_AT } from "@/lib/content/data";
+import type { SiteStats } from "./site-stats";
+import type { SearchEntry } from "@/lib/content/types";
 import { CATEGORIES } from "@/lib/content/categories";
 
 /* ───────────────────────── SEARCH MODAL ─────────────────────────
@@ -22,13 +23,32 @@ export function SearchOverlay({
   const [query, setQuery] = useState("");
   const inputRef = useRef<HTMLInputElement>(null);
   const router = useRouter();
+  /* The search index loads lazily on first open via import() — importing it
+     eagerly would pull the whole content database into the shared client
+     chunk on every route (see lib/content/search.ts). */
+  const [searchIndex, setSearchIndex] = useState<SearchEntry[] | null>(null);
+
+  useEffect(() => {
+    if (!open || searchIndex) return;
+    let cancelled = false;
+    import("@/lib/content/search").then(
+      (m) => {
+        if (!cancelled) setSearchIndex(m.buildSearchIndex());
+      },
+      () => {
+        /* load failure just leaves the result list empty */
+      }
+    );
+    return () => {
+      cancelled = true;
+    };
+  }, [open, searchIndex]);
 
   // memoized search results — hooks must run unconditionally (before any early return)
   const q = query.trim().toLowerCase();
   const results = useMemo(() => {
-    if (!q) return [];
-    const index = buildSearchIndex();
-    return index
+    if (!q || !searchIndex) return [];
+    return searchIndex
       .filter(
         (e) =>
           e.title.toLowerCase().includes(q) ||
@@ -43,7 +63,7 @@ export function SearchOverlay({
         href: e.href,
         led: e.led,
       }));
-  }, [q]);
+  }, [q, searchIndex]);
 
   useEffect(() => {
     if (open) {
@@ -51,9 +71,7 @@ export function SearchOverlay({
       return () => clearTimeout(t);
     }
     // Reset query when the modal closes (open→false transition only).
-    /* eslint-disable react-hooks/set-state-in-effect */
     setQuery("");
-    /* eslint-enable react-hooks/set-state-in-effect */
   }, [open]);
 
   useEffect(() => {
@@ -215,7 +233,7 @@ export const DEVICE_SERIAL = "2025-0000";
    Serial line (BEATGUIDER BG-1 — SN 2025-XXXX), vent strip, policy links.
    Footer is sticky/fixed to bottom (mt-auto on the root wrapper handles this).
    Corner screws on plates; vent texture in footer; both mode-aware. */
-export function SiteFooter({ serial = DEVICE_SERIAL }: { serial?: string }) {
+export function SiteFooter({ stats, serial = DEVICE_SERIAL }: { stats: SiteStats; serial?: string }) {
   return (
     <footer
       className="mt-auto panel-surface border-t border-(--line)"
@@ -274,7 +292,7 @@ export function SiteFooter({ serial = DEVICE_SERIAL }: { serial?: string }) {
 
         {/* build manifest — real-time content inventory LCD strip */}
         <div className="mt-8 pt-4 border-t border-(--line)">
-          <BuildManifest />
+          <BuildManifest codes={stats.codes} />
           <div className="electronics hidden sm:flex flex-wrap items-center gap-3 px-3 py-2 mb-3">
             <span className="led led-g" aria-hidden="true" />
             <span className="silk text-[0.5625rem]!" style={{ color: "var(--panel-silk-dim)" }}>FW</span>
@@ -285,7 +303,7 @@ export function SiteFooter({ serial = DEVICE_SERIAL }: { serial?: string }) {
                 data.ts GENERATED_AT). Never new Date() here: this is a
                 client component, and the wall clock would disagree with
                 the statically-exported HTML (React hydration mismatch). */}
-            <span className="lcd text-xs! bg-transparent! font-semibold" style={{ color: "var(--amber)" }}>{GENERATED_AT}</span>
+            <span className="lcd text-xs! bg-transparent! font-semibold" style={{ color: "var(--amber)" }}>{stats.generatedAt}</span>
             <span className="silk text-[0.5625rem]!" style={{ color: "var(--panel-silk-dim)" }}>·</span>
             <span className="silk text-[0.5625rem]!" style={{ color: "var(--panel-silk-dim)" }}>SN</span>
             <span className="lcd text-xs! bg-transparent! font-semibold" style={{ color: "var(--amber)" }}>{serial}</span>
@@ -318,13 +336,13 @@ export function SiteFooter({ serial = DEVICE_SERIAL }: { serial?: string }) {
                 readout style; responsive hide lives on the wrapper spans. */}
             <span className="hidden sm:inline-flex items-center gap-1.5" aria-hidden="true">
               <span className="lcd text-[0.5625rem]! bg-transparent! font-semibold" style={{ color: "var(--amber)" }}>
-                {String(articles.length).padStart(3, "0")}
+                {String(stats.articleCount).padStart(3, "0")}
               </span>
               <span className="silk text-[0.5rem]!" style={{ color: "var(--panel-silk-muted)" }}>ARTICLES</span>
             </span>
             <span className="hidden sm:inline-flex items-center gap-1.5" aria-hidden="true">
               <span className="lcd text-[0.5625rem]! bg-transparent! font-semibold" style={{ color: "var(--amber)" }}>
-                {String(gearDb.length).padStart(2, "0")}
+                {String(stats.gearCount).padStart(2, "0")}
               </span>
               <span className="silk text-[0.5rem]!" style={{ color: "var(--panel-silk-muted)" }}>GEAR DB</span>
             </span>
@@ -336,7 +354,7 @@ export function SiteFooter({ serial = DEVICE_SERIAL }: { serial?: string }) {
               <span className="load-bar w-12" />
             </span>
             <span className="mono text-xs" style={{ color: "var(--panel-silk-muted)" }}>
-              © {new Date(GENERATED_AT).getFullYear()} BeatGuider · Test. Fix. Mix.
+              © {new Date(stats.generatedAt).getFullYear()} BeatGuider · Test. Fix. Mix.
             </span>
           </div>
         </div>
@@ -366,13 +384,8 @@ function FooterCol({ title, links }: { title: string; links: { label: string; hr
    Auto-generated list of all content codes grouped by type prefix
    (FIX/GEAR/SW/LEARN/CMP/MOB/TOOL). Renders as a dark LCD strip
    showing the full content inventory — a real-time trust feature. */
-function BuildManifest() {
+function BuildManifest({ codes: allCodes }: { codes: string[] }) {
   // group all codes by prefix
-  const allCodes = [
-    ...articles.map((a) => a.code),
-    ...gearDb.map((g) => g.code),
-    "TOOL-01", "TOOL-02", "TOOL-03", "TOOL-04", "TOOL-05", "TOOL-06", "TOOL-07", "TOOL-08", "TOOL-09",
-  ];
   const groups: { prefix: string; label: string; codes: string[]; led: string }[] = [
     { prefix: "FIX", label: "FIX", codes: [], led: "led led-r" },
     { prefix: "GEAR", label: "GEAR", codes: [], led: "led led-g" },

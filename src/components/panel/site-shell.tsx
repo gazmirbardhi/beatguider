@@ -1,122 +1,52 @@
-"use client";
-
-import { useState, useEffect, type ReactNode } from "react";
-import { FaceplateHeader, StickyNav } from "./chrome";
-import { SiteFooter, SearchOverlay, ShortcutsHelp } from "./footer";
-import { ThemeProvider, useTheme } from "./theme-toggle";
-import { BootSplash, LedChase, ScrollToTopButton, PostSequence } from "./decorative";
-import { articles, gearDb } from "@/lib/content/data";
+import { articles, gearDb, GENERATED_AT } from "@/lib/content/data";
 import { updatedAt } from "@/lib/content/validate";
+import { SiteShellClient } from "./site-shell-client";
+import type { SiteStats } from "./site-stats";
 
 /**
- * SiteShell — the shared page wrapper for ALL routes.
- * Provides the faceplate header, sticky nav, footer, search overlay,
- * shortcuts help, scroll-to-top, boot splash, POST sequence, and
- * theme provider. Each route renders <SiteShell>{page content}</SiteShell>.
+ * SiteShell — the shared page wrapper for ALL routes. SERVER COMPONENT:
+ * computes the build-time statistics the chrome displays (faceplate LCD,
+ * footer counters, build manifest) and hands them to SiteShellClient.
+ * Every route renders <SiteShell>{page content}</SiteShell>.
  */
-export function SiteShell({
-  children,
-  navItems = [
-    { label: "Gear", href: "/gear" },
-    { label: "Software", href: "/software" },
-    { label: "Fix", href: "/fix" },
-    { label: "Learn", href: "/learn" },
-    { label: "Tools", href: "/tools" },
-    { label: "Mobile DJ", href: "/mobile-dj" },
-  ],
-  searchDisabled = false,
-}: {
-  children: ReactNode;
-  navItems?: { label: string; href: string }[];
-  searchDisabled?: boolean;
-}) {
-  const [searchOpen, setSearchOpen] = useState(false);
-  const [helpOpen, setHelpOpen] = useState(false);
 
-  const entryCount = articles.length + gearDb.length;
+/* Build-time site statistics, computed once per page render on the server
+   so no client component has to import the article/gear data modules. */
+export function siteStats(): SiteStats {
   // Canonical published/updated dates via the updatedAt() helper — reading
-  // the raw legacy .updatedAt field made this read as "2025-01-12" even
+  // the raw legacy .updatedAt field made this read "2025-01-12" even
   // though newer articles exist.
   const lastPublish = articles.reduce(
     (max, a) => (updatedAt(a) > max ? updatedAt(a) : max),
     "0000-00-00"
   );
-
-  return (
-    <ThemeProvider>
-      <BootSplash />
-      <PostSequence />
-      <LedChase />
-      <GlobalKeyHandler setHelpOpen={setHelpOpen} setSearchOpen={setSearchOpen} />
-      <div className="min-h-screen flex flex-col panel-surface">
-        <FaceplateHeader entryCount={entryCount} lastPublish={lastPublish} />
-        <StickyNav items={navItems} onSearchClick={searchDisabled ? undefined : () => setSearchOpen(true)} />
-
-        <main id="main" className="flex-1">
-          {children}
-        </main>
-
-        <SiteFooter />
-        <ScrollToTopButton />
-
-        <SearchOverlay open={searchOpen} setOpen={setSearchOpen} />
-        <ShortcutsHelpRenderer
-          open={helpOpen}
-          setOpen={setHelpOpen}
-          onOpenSearch={() => { setHelpOpen(false); setSearchOpen(true); }}
-        />
-      </div>
-    </ThemeProvider>
-  );
+  return {
+    entryCount: articles.length + gearDb.length,
+    lastPublish,
+    articleCount: articles.length,
+    gearCount: gearDb.length,
+    generatedAt: GENERATED_AT,
+    codes: [
+      ...articles.map((a) => a.code),
+      ...gearDb.map((g) => g.code),
+      "TOOL-01", "TOOL-02", "TOOL-03", "TOOL-04", "TOOL-05",
+      "TOOL-06", "TOOL-07", "TOOL-08", "TOOL-09",
+    ],
+  };
 }
 
-function GlobalKeyHandler({
-  setHelpOpen,
-  setSearchOpen,
+export function SiteShell({
+  children,
+  navItems,
+  searchDisabled = false,
 }: {
-  setHelpOpen: (v: boolean) => void;
-  setSearchOpen: (v: boolean) => void;
+  children: React.ReactNode;
+  navItems?: { label: string; href: string }[];
+  searchDisabled?: boolean;
 }) {
-  const { toggle } = useTheme();
-
-  useEffect(() => {
-    const onKey = (e: KeyboardEvent) => {
-      const tag = (e.target as HTMLElement)?.tagName;
-      const inInput = tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT";
-      if (inInput) return;
-      if (e.key === "t" || e.key === "T") {
-        e.preventDefault();
-        toggle();
-      }
-      if (e.key === "/" && !e.shiftKey) {
-        e.preventDefault();
-        setHelpOpen(false);
-        setSearchOpen(true);
-      }
-    };
-    window.addEventListener("keydown", onKey);
-    return () => window.removeEventListener("keydown", onKey);
-  }, [toggle, setHelpOpen, setSearchOpen]);
-
-  return null;
-}
-
-function ShortcutsHelpRenderer({
-  open,
-  setOpen,
-  onOpenSearch,
-}: {
-  open: boolean;
-  setOpen: (v: boolean) => void;
-  onOpenSearch: () => void;
-}) {
-  const { toggle } = useTheme();
   return (
-    <ShortcutsHelp
-      open={open}
-      setOpen={setOpen}
-      onOpenSearch={onOpenSearch}
-      onToggleTheme={toggle}
-    />
+    <SiteShellClient stats={siteStats()} navItems={navItems} searchDisabled={searchDisabled}>
+      {children}
+    </SiteShellClient>
   );
 }

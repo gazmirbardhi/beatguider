@@ -5,4 +5,10 @@
 User-agent: *
 Allow: /
 
+# Self-hosted fonts (_next/static/media/*.woff2) are preloaded by pages but
+# are not content themselves — block crawler access so crawl budget stays on
+# HTML pages. CSS/JS under /_next/static/ are deliberately NOT blocked:
+# pages need them to render.
+Disallow: /_next/static/media/
+
 Sitemap: https://beatguider.com/sitemap.xml
